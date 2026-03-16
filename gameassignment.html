@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Let's Play the Balloon Pop Game</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:sans-serif;
+    background:rgb(235, 203, 135);
+    color: lightcyan;
+    text-shadow:
+        0 0 5px #2c2727,
+        0 0 10px #2c2727,
+        0 0 20px #2c2727;
+}
+
+h1 {
+    margin-top: 60px;
+    font-style: italic;
+    filter: invert(100%);
+    filter: grayscale(80%);
+}
+
+#gamePlay{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:60px;
+    justify-content:center;
+}
+
+.balloon{
+    display:flex;
+    position:relative;
+    align-items:center;
+    justify-content:center;
+    width:60px;
+    height:70px;
+    border-radius:60%;
+    background:rgb(211, 170, 17);
+    color:white;
+    font-weight: bold;
+    cursor:wait;
+    
+}
+
+.balloon::after{
+    content:"";
+    width:6px;
+    height:40px;
+    background:rgb(115, 120, 222);
+    position:absolute;
+    bottom:-40px;
+}
+
+button{
+    background-color: rgb(211, 170, 17);
+    border-radius: 10px;
+    border: none;
+    box-shadow:
+        0 0 5px #2c2727,
+        0 0 20px #2c2727;
+    margin-top:40px;
+    padding:10px 20px;
+    font-size:16px;
+    color: lightcyan;
+    font-weight: bold;
+    cursor:pointer;
+}
+
+#banner{
+    display:none;
+    margin-top:60px;
+}
+
+.popeffect{
+    transform:scale(3.5);
+    opacity:0;
+    transition:0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮🎈🎈🎈🎮 Let's Play the Balloon Pop Game 🎮🎈🎈🎈🎮</h1>
+
+<div id="gamePlay"></div><br>
+
+<button onclick="playGame()">Enter a Number to Play the Game 🎮</button>
+
+<div id="banner">
+<h2 id="message"></h2>
+<button onclick="restartGame()">Replay the Game 🎮</button>
+</div>
+
+<script>
+
+const gamePlay = document.getElementById("gamePlay");
+
+function createBalloons(){
+
+    gamePlay.innerHTML="";
+
+    for(let i=1;i<=10;i++){
+
+        let balloon = document.createElement("div");
+
+        balloon.className="balloon";
+        balloon.innerText=i;
+        balloon.id="balloon"+i;
+
+        gamePlay.appendChild(balloon);
+
+    }
+
+}
+
+createBalloons();
+
+function playGame(){
+
+    let userNumber = prompt("Enter number between 1 and 10");
+
+    if(userNumber < 1 || userNumber > 10){
+        alert("Please enter a valid number between 1 and 10");
+        return;
+    }
+
+    let balloon = document.getElementById("balloon"+userNumber);
+
+    balloon.classList.add("popeffect");
+
+    setTimeout(()=>{
+
+        document.getElementById("message").innerText="🎉 Congratulations! You guessed 🎉";
+        document.getElementById("banner").style.display="block";
+
+    },500);
+
+}
+
+function restartGame(){
+
+    let play = prompt("Enter Y to replay");
+
+    if(play === "Y" || play === "y"){
+
+        document.getElementById("banner").style.display="none";
+        createBalloons();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
